@@ -11,6 +11,14 @@ class TestCalculateAnnualPrice(unittest.TestCase):
     def test_zero_dollar_subscription(self):
         self.assertEqual(calculate_annual_price(0), 0)
 
+    def test_annual_discount_25_dollars(self):
+        self.assertEqual(
+            calculate_annual_price(25),
+            240.0
+        )
+
+    # Why $240? Because $25 X 12 = $300. $300 X 20% = 60% discount. $300 - $60 = $240
+
 
 if __name__ == "__main__":
     unittest.main()
